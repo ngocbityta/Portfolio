@@ -103,7 +103,7 @@ const mapGroupRef = ref<SVGGElement | null>(null);
 let scrollTriggers: ScrollTrigger[] = [];
 
 const activeAward = computed(() => {
-  return awards.find((a) => a.id === activeAwardId.value) || awards[0];
+  return awards.find((a) => a.id === activeAwardId.value) || (awards[0] as Award);
 });
 
 const isCountryHighlighted = (countryId: string): boolean => {
@@ -244,7 +244,7 @@ const zoomToAward = (awardId: string) => {
     .scale(targetScale)
     .translate(-targetX, -targetY);
 
-  svg.transition()
+  (svg as any).transition()
     .duration(1200)
     .call(
       zoomBehavior.transform as any, 
